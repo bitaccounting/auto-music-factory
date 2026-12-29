@@ -1,0 +1,22 @@
+name: Test Auto Music Factory
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-pil ffmpeg fonts-dejavu-core
+      - name: Run software development tests
+        run: |
+          /usr/bin/python3 -m compileall -q musicfactory
+          PYTHONPATH=. /usr/bin/python3 tests/security_and_schedule.py
+          PYTHONPATH=. /usr/bin/python3 tests/smoke.py
+          PYTHONPATH=. /usr/bin/python3 tests/all_genres.py
+          PYTHONPATH=. /usr/bin/python3 tests/stock_render.py
