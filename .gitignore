@@ -1,0 +1,16 @@
+data/
+*.sqlite*
+*.wav
+*.mp4
+*.pyc
+__pycache__/
+.env
+oauth_client.json
+youtube.json
+admin.json
+*.zip
+
+stock_config.json
+stock_queries/
+stock_work/
+*.log
